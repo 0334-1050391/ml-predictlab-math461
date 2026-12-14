@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tania Ramzan (BSM-23-12) | MATH 461 Interactive ML Studio</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <aside class="studio-rail">
+      <div class="rail-head">
+        <span class="badge-roll">BSM-23-12</span>
+        <div class="rail-title">ML PredictLab</div>
+        <div class="rail-sub">Tania Ramzan · BS Math VII<br>CASPAM, BZU Multan</div>
+      </div>
+
+      <nav class="rail-nav" id="mainNav" aria-label="Main Sections">
+        <button data-page="home" class="active">01. Studio Overview</button>
+        <button data-page="foundations">02. Math & Data Prep</button>
+        <button data-page="labs">03. 19 Topics & 2D/3D Labs</button>
+        <button data-page="artifacts">04. Explorer, Models & Tools</button>
+        <button data-page="project">05. Capstone & Python</button>
+        <button data-page="assessment">06. Viva Quiz & About</button>
+      </nav>
+
+      <div class="rail-foot">
+        <strong>MATH 461</strong><br>
+        Fundamentals of Machine Learning<br>
+        Rubric-Aligned Edition (2026)
+      </div>
+    </aside>
+
+    <div class="studio-main">
+      <main id="appRoot"></main>
+      <footer class="bottom-bar">
+        Tania Ramzan (Roll No. BSM-23-12) · BS Mathematics Semester VII · CASPAM, Bahauddin Zakariya University, Multan
+      </footer>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="labs.js"></script>
+  <script src="artifacts.js"></script>
+  <script>
+    const appRoot = document.getElementById('appRoot');
+    const navButtons = document.querySelectorAll('#mainNav button');
+
+    function navigate(page) {
+      navButtons.forEach(btn => btn.classList.toggle('active', btn.dataset.page === page));
+      window.scrollTo({ top: 0, behavior: 'instant' });
+      if (page === 'home') renderHome();
+      else if (page === 'foundations') renderFoundations();
+      else if (page === 'labs') renderLabsPage(0);
+      else if (page === 'artifacts') renderArtifactsPage();
+      else if (page === 'project') renderProjectPage();
+      else if (page === 'assessment') renderAssessmentAboutPage();
+    }
+
+    navButtons.forEach(btn => btn.addEventListener('click', () => navigate(btn.dataset.page)));
+    window.addEventListener('DOMContentLoaded', () => renderHome());
+  </script>
+</body>
+</html>
